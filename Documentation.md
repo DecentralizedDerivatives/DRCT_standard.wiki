@@ -84,10 +84,25 @@ Other variables not discussed previously include the token ratio, duration and m
     
      Factory.deployContract();
 
-    Parties can now either enter the contract manually by going to the swap on their own, or they can use the userContract.  If a party enters manually, they will be required to transfer the base tokens to the contract before DRCT tokens can be issued.  The UserContract simplifies this process.  
+    Parties can now either enter the contract manually by going to the swap on their own, or they can use the userContract.  If a party enters manually, they will be required to transfer the base tokens to the contract before DRCT tokens can be issued.  The UserContract simplifies this process.  The variables one needs to enter are: the contract address from the previous step, the amount of baseTokens for each side (they can be different), the amount of premium (in wei)(this is just a payment to the other side to incentivize liquidity), and then whether or not you are long or short (true is long, false is short).
 
-    UserContract.Initiate(contractAddress,baseToken_amountA,baseToken_amountB,premium,isLong)
+    UserContract.Initiate(contractAddress,baseToken_amountA,baseToken_amountB,premium,isLong);  //eg ("0x4c40e94a0f53747a4323cadeba4c995327fdee3b","10000000000000000000","10000000000000000000",0,true)
 
+
+Once entered, a party must enter the other side.  They can either do this manually via the TokentoTokenSwap contract, or they can use the UserContract as below.  If done manually, one of the parties must manually 'tokenize()' the contracts in order to use the DRCT_tokens.  Note the variables for amount of base tokens must match the Initiating party's and the isLong must be opposite the initiating party's choice. Note that the entering party cannot be same address as the original party. 
+
+    UserCotnract.Enter(baseToken_amountA,baseToken_amountB,isLong,contractAddress)
+
+The users now have DRCT_tokens in the addresses specified for the long/short tokens in the Factory contract.  
 
 **Contract completion and redemption**
+
+   The swap must be manually paid out after the end date.  The contract loops through all token holders in the DRCT_token and then pays out the swap based upon who is holding the tokens.  Once the tokens are paid out, the parties can then cash out or redeem their wrapped Ether (or they are now holding the base Token). 
+
+      TokentoTokenSwap.forcePay();
+
+
+     WrappedEther.withdraw(amount);  //enter amount in wei
+
+
 
