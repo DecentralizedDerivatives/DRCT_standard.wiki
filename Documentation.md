@@ -5,7 +5,6 @@ For ease of use, an 'everything' flat file has been created containing all contr
 
         https://github.com/DecentralizedDerivatives/DRCT_standard/everything.sol
 
-Now follow the instructions for each part:
 
 
 ## **Setting up the environment**
