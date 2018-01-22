@@ -1,4 +1,6 @@
-Documentation is noted for acting as the operator (DDA's role) and also entering both sides of the contract.  Specific contract details are laid out for ease of use regardless of dev environment.  If you wish to simply enter a contract without a deep dive into the underlying solidity, you can use our DApp at drct.decentralizedderivatives.org.  
+Documentation is noted for acting as the operator (DDA's role) and also entering both sides of the contract.  Specific contract details are laid out for ease of use regardless of dev environment. 
+
+ If you wish to simply enter a contract without a deep dive into the underlying solidity, you can use our DApp at drct.decentralizedderivatives.org and follow our video tutorial here: [https://www.youtube.com/watch?v=NdBqfzAeHFg](https://www.youtube.com/watch?v=NdBqfzAeHFg)
 
 ***
 For ease of use, an 'everything' flat file has been created containing all contracts in the DRCT_standard library. 
